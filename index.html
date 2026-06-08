@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amalia G. Uría · Clínica Podológica · El Coto, Gijón</title>
+  <meta name="description" content="Clínica Podológica Amalia G. Uría en El Coto, Gijón. Colegiada 33077, centro autorizado por el Principado de Asturias. Quiropodía, estudio de la pisada, ortesis y plantillas a medida. 984 05 42 72">
+  <meta name="robots" content="index, follow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --white:      #ffffff;
+      --grey-1:     #f6f6f8;
+      --grey-2:     #ebebee;
+      --grey-3:     #d4d4da;
+      --ink:        #18181c;
+      --ink-soft:   #3a3a42;
+      --ink-mute:   #8a8a96;
+      --burgundy:   #6d1f2a;
+      --burgundy-2: #891e2a;
+      --burgundy-bg:#fdf3f4;
+      --line:       rgba(24,24,28,.1);
+      --nav-h:      72px;
+      --radius:     4px;
+      --ease:       cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ── RESET ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      font-size: 16px;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background: var(--white);
+      overflow-x: clip;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ── TYPOGRAPHY ──────────────────────────────────── */
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    h1,h2,h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 600; }
+    h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 500; }
+    h3 { font-size: 1.15rem; font-weight: 600; }
+    p  { line-height: 1.75; color: var(--ink-soft); }
+
+    .kicker {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .7rem; font-weight: 600; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--burgundy);
+      margin-bottom: 1.25rem;
+    }
+    .kicker::before {
+      content: '';
+      display: inline-block; width: 24px; height: 1px;
+      background: var(--burgundy);
+    }
+
+    /* ── LAYOUT HELPERS ──────────────────────────────── */
+    .container {
+      width: min(1120px, 100% - 3rem);
+      margin-inline: auto;
+    }
+    .section-pad { padding-block: 96px; }
+    .section-pad-sm { padding-block: 72px; }
+
+    /* ── SCROLL REVEAL ───────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ── NAVIGATION ──────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      transition: background .4s var(--ease), box-shadow .4s var(--ease),
+                  backdrop-filter .4s var(--ease);
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 1px 0 var(--line);
+    }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+    }
+    .nav__logo {
+      display: flex; flex-direction: column; line-height: 1.2;
+    }
+    .nav__logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600; color: var(--ink);
+      letter-spacing: -.01em;
+    }
+    .nav__logo-sub {
+      font-size: .65rem; font-weight: 500; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    .nav__links {
+      display: flex; align-items: center; gap: 2.25rem;
+    }
+    .nav__links a {
+      font-size: .82rem; font-weight: 500; letter-spacing: .03em;
+      color: var(--ink-soft);
+      position: relative;
+      transition: color .25s;
+    }
+    .nav__links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1px; background: var(--burgundy);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s var(--ease);
+    }
+    .nav__links a:hover { color: var(--burgundy); }
+    .nav__links a:hover::after { transform: scaleX(1); }
+    .nav__cta {
+      display: inline-flex; align-items: center;
+      padding: .55rem 1.25rem;
+      background: var(--burgundy); color: #fff;
+      font-size: .8rem; font-weight: 600; letter-spacing: .04em;
+      border-radius: var(--radius);
+      transition: background .25s;
+    }
+    .nav__cta:hover { background: var(--burgundy-2); }
+    .nav__hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      width: 24px; padding: 4px 0;
+    }
+    .nav__hamburger span {
+      display: block; height: 1.5px; background: var(--ink);
+      transition: transform .3s, opacity .3s;
+    }
+
+    /* ── HERO ────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      padding-top: var(--nav-h);
+    }
+    .hero__text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 5% 80px 0;
+    }
+    .hero__badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .72rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--burgundy);
+      padding: .45rem .9rem;
+      border: 1px solid rgba(109,31,42,.2);
+      border-radius: 2px;
+      background: var(--burgundy-bg);
+      margin-bottom: 2rem;
+      width: fit-content;
+    }
+    .hero__title {
+      font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero__title em {
+      font-style: italic;
+      color: var(--burgundy);
+    }
+    .hero__sub {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 46ch;
+      margin-bottom: 2.5rem;
+    }
+    .hero__actions {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .9rem 2rem;
+      background: var(--burgundy); color: #fff;
+      font-size: .9rem; font-weight: 600; letter-spacing: .03em;
+      border-radius: var(--radius);
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover {
+      background: var(--burgundy-2);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .9rem 1.75rem;
+      color: var(--ink);
+      font-size: .9rem; font-weight: 500;
+      border: 1px solid var(--grey-3);
+      border-radius: var(--radius);
+      transition: border-color .25s, color .25s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+    .hero__meta {
+      margin-top: 2.5rem;
+      display: flex; align-items: center; gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--line);
+    }
+    .hero__meta-item {
+      display: flex; flex-direction: column; gap: .2rem;
+    }
+    .hero__meta-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--ink);
+    }
+    .hero__meta-label {
+      font-size: .72rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    .hero__image {
+      position: relative; overflow: hidden;
+    }
+    .hero__image img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .hero__image-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(109,31,42,.08) 0%,
+        rgba(109,31,42,.0) 40%,
+        rgba(24,24,28,.15) 100%
+      );
+    }
+    .hero__image-tag {
+      position: absolute; bottom: 2rem; left: 2rem;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      padding: .75rem 1.25rem;
+      border-radius: 2px;
+      border-left: 3px solid var(--burgundy);
+    }
+    .hero__image-tag p {
+      font-size: .78rem; font-weight: 600;
+      color: var(--ink); line-height: 1.4;
+    }
+    .hero__image-tag span {
+      font-size: .68rem; color: var(--ink-mute);
+    }
+
+    /* ── SOBRE MÍ ────────────────────────────────────── */
+    .about { background: var(--white); }
+    .about__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .about__image-wrap {
+      position: relative;
+    }
+    .about__image {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 2px;
+    }
+    .about__photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--burgundy-bg);
+      border: 1.5px dashed rgba(109,31,42,.25);
+    }
+    .about__placeholder-inner {
+      display: flex; flex-direction: column;
+      align-items: center; gap: .6rem;
+      text-align: center; padding: 2rem;
+      color: var(--burgundy);
+    }
+    .about__placeholder-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; font-weight: 600;
+      color: var(--burgundy); line-height: 1.2;
+    }
+    .about__placeholder-role {
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .about__placeholder-note {
+      margin-top: .75rem;
+      font-size: .7rem; font-weight: 500;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(109,31,42,.4);
+      border: 1px solid rgba(109,31,42,.2);
+      border-radius: 2px; padding: .3rem .7rem;
+    }
+    .about__image-deco {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      width: 60%; aspect-ratio: 4/3;
+      background: var(--burgundy-bg);
+      border: 1px solid rgba(109,31,42,.15);
+      border-radius: 2px;
+      z-index: -1;
+    }
+    .about__credential {
+      position: absolute; top: 2rem; left: -2rem;
+      background: var(--white);
+      border: 1px solid var(--grey-2);
+      padding: 1rem 1.25rem;
+      border-radius: 2px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+    }
+    .about__credential-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--burgundy); line-height: 1;
+    }
+    .about__credential-label {
+      font-size: .65rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink-mute);
+      margin-top: .25rem;
+    }
+    .about__text { display: flex; flex-direction: column; gap: 1.5rem; }
+    .about__name {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 600; line-height: 1.2;
+    }
+    .about__name em { font-style: italic; color: var(--burgundy); }
+    .about__desc { font-size: 1rem; }
+    .about__quote {
+      padding: 1.5rem 1.75rem;
+      border-left: 3px solid var(--burgundy);
+      background: var(--grey-1);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .about__quote p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: var(--ink); line-height: 1.6;
+    }
+    .about__tags {
+      display: flex; flex-wrap: wrap; gap: .6rem;
+    }
+    .tag {
+      font-size: .72rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; color: var(--burgundy);
+      padding: .35rem .75rem;
+      border: 1px solid rgba(109,31,42,.2);
+      border-radius: 2px;
+      background: var(--burgundy-bg);
+    }
+
+    /* ── SERVICIOS ───────────────────────────────────── */
+    .services { background: var(--grey-1); }
+    .services__header {
+      text-align: center; max-width: 56ch; margin: 0 auto 4rem;
+    }
+    .services__header p { font-size: 1rem; margin-top: .75rem; }
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--grey-2);
+      border: 1px solid var(--grey-2);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--white);
+      padding: 2rem 1.75rem;
+      position: relative;
+      transition: background .25s;
+      cursor: default;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--burgundy);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .service-card:hover { background: var(--burgundy-bg); }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-card__icon {
+      width: 40px; height: 40px;
+      margin-bottom: 1.25rem;
+      color: var(--burgundy);
+    }
+    .service-card__name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--ink); margin-bottom: .6rem;
+      line-height: 1.3;
+    }
+    .service-card__desc {
+      font-size: .84rem; line-height: 1.65;
+      color: var(--ink-mute);
+    }
+
+    /* ── POR QUÉ ELEGIRNOS ────────────────────────────── */
+    .why { background: var(--white); }
+    .why__header {
+      text-align: center; max-width: 50ch;
+      margin: 0 auto 4rem;
+    }
+    .why__grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .why-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--grey-2);
+      border-radius: var(--radius);
+      text-align: center;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .why-card:hover {
+      border-color: rgba(109,31,42,.3);
+      box-shadow: 0 8px 32px rgba(109,31,42,.07);
+      transform: translateY(-3px);
+    }
+    .why-card__icon {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: var(--burgundy-bg);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: var(--burgundy);
+    }
+    .why-card__value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--burgundy); line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .why-card__value sup {
+      font-size: 1.4rem; vertical-align: super;
+    }
+    .why-card__title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--ink); margin-bottom: .75rem;
+    }
+    .why-card__desc {
+      font-size: .88rem; line-height: 1.7;
+    }
+
+    /* ── STRIP ───────────────────────────────────────── */
+    .strip {
+      background: var(--burgundy);
+      padding-block: 28px;
+      overflow: hidden;
+    }
+    .strip__track {
+      display: flex; align-items: center; gap: 3rem;
+      white-space: nowrap;
+      animation: stripScroll 22s linear infinite;
+    }
+    .strip__item {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.85);
+      flex-shrink: 0;
+    }
+    .strip__item svg { color: rgba(255,255,255,.5); }
+    @keyframes stripScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── CONTACTO ────────────────────────────────────── */
+    .contact { background: var(--grey-1); }
+    .contact__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .contact__info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact__title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .contact__title em { font-style: italic; color: var(--burgundy); }
+    .contact__desc { font-size: .95rem; }
+    .contact__list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .contact__item {
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .contact__item-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(109,31,42,.08);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--burgundy);
+    }
+    .contact__item-text strong {
+      display: block; font-weight: 600;
+      font-size: .88rem; color: var(--ink);
+      margin-bottom: .25rem;
+    }
+    .contact__item-text span {
+      font-size: .88rem; color: var(--ink-soft); line-height: 1.6;
+    }
+    .contact__phone-link {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: 1.6rem; font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      color: var(--burgundy);
+      transition: color .25s;
+    }
+    .contact__phone-link:hover { color: var(--burgundy-2); }
+    .contact__cta-row {
+      display: flex; flex-wrap: wrap; gap: 1rem;
+      padding-top: .5rem;
+    }
+    .contact__map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--grey-2);
+      background: var(--grey-2);
+      position: relative;
+    }
+    .contact__map iframe {
+      display: block; width: 100%; height: 420px; border: 0;
+    }
+    .contact__schedule {
+      padding: 1.25rem 1.5rem;
+      background: var(--white);
+      border-top: 1px solid var(--grey-2);
+    }
+    .contact__schedule p {
+      font-size: .8rem; color: var(--ink-soft); line-height: 1.6;
+    }
+    .contact__schedule strong { color: var(--ink); font-weight: 600; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      padding-block: 60px 40px;
+      color: rgba(255,255,255,.6);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 2rem;
+    }
+    .footer__brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: #fff; margin-bottom: .35rem;
+    }
+    .footer__brand-sub {
+      font-size: .72rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+      margin-bottom: 1rem;
+    }
+    .footer__brand-desc {
+      font-size: .84rem; line-height: 1.7;
+      max-width: 34ch;
+    }
+    .footer__col-title {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: rgba(255,255,255,.35);
+      margin-bottom: 1rem;
+    }
+    .footer__col ul { display: flex; flex-direction: column; gap: .65rem; }
+    .footer__col a {
+      font-size: .85rem; color: rgba(255,255,255,.55);
+      transition: color .25s;
+    }
+    .footer__col a:hover { color: #fff; }
+    .footer__bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer__legal {
+      font-size: .75rem; color: rgba(255,255,255,.3);
+    }
+    .footer__col-info {
+      font-size: .84rem; color: rgba(255,255,255,.55); line-height: 1.7;
+    }
+
+    /* ── WHATSAPP BUTTON ─────────────────────────────── */
+    .whatsapp-btn {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      transition: transform .25s, box-shadow .25s;
+      animation: waPulse 3s ease-in-out infinite;
+    }
+    .whatsapp-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37,211,102,.5);
+      animation: none;
+    }
+    .whatsapp-btn svg { width: 30px; height: 30px; fill: #fff; }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+      50%      { box-shadow: 0 4px 30px rgba(37,211,102,.65); }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero__text { padding: 64px 0 48px; }
+      .hero__image { height: 50vw; min-height: 320px; }
+      .about__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about__credential { display: none; }
+      .about__image-deco { display: none; }
+      .about__image { aspect-ratio: 4/3; }
+      .services__grid { grid-template-columns: repeat(2, 1fr); }
+      .why__grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .contact__grid { grid-template-columns: 1fr; gap: 3rem; }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 640px) {
+      .section-pad { padding-block: 64px; }
+      .nav__links { display: none; }
+      .nav__links.is-open {
+        display: flex; flex-direction: column;
+        position: fixed; inset: var(--nav-h) 0 0 0;
+        background: rgba(255,255,255,.96);
+        backdrop-filter: blur(16px);
+        align-items: center; justify-content: center;
+        gap: 2rem;
+      }
+      .nav__links.is-open a { font-size: 1.2rem; }
+      .nav__hamburger { display: flex; }
+      .services__grid { grid-template-columns: 1fr; }
+      .footer__grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero__meta { flex-wrap: wrap; gap: 1.5rem; }
+      .hero__actions { flex-direction: column; align-items: flex-start; }
+      .hero__actions .btn-primary,
+      .hero__actions .btn-ghost { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" aria-label="Navegación principal">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#inicio" class="nav__logo" aria-label="Inicio">
+          <span class="nav__logo-name">Amalia G. Uría</span>
+          <span class="nav__logo-sub">Clínica Podológica · Gijón</span>
+        </a>
+        <ul class="nav__links" id="navLinks" role="list">
+          <li><a href="#sobre-mi">Sobre mí</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#por-que">Por qué elegirnos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a href="tel:+34984054272" class="nav__cta" aria-label="Llamar para pedir cita">984 05 42 72</a>
+        <button class="nav__hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio" aria-label="Inicio">
+    <div class="hero__text container" style="padding-left:0">
+      <div class="hero__badge" aria-label="Colegiada 33077">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Colegiada Nº 33077 · Centro Autorizado
+      </div>
+      <h1 class="hero__title reveal">
+        El pie que te sostiene<br>
+        merece cuidados<br>
+        <em>a tu medida.</em>
+      </h1>
+      <p class="hero__sub reveal reveal-delay-1">
+        Diagnóstico preciso, tratamientos individualizados y atención cercana
+        en el corazón de El Coto, Gijón. Especialista en salud del pie
+        desde 2017.
+      </p>
+      <div class="hero__actions reveal reveal-delay-2">
+        <a href="tel:+34984054272" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.72v2.2z"/></svg>
+          Pide tu cita
+        </a>
+        <a href="#servicios" class="btn-ghost">Ver servicios</a>
+      </div>
+      <div class="hero__meta reveal reveal-delay-3">
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">4,7 <span style="font-size:1rem;color:var(--burgundy)">★</span></span>
+          <span class="hero__meta-label">Valoración Google</span>
+        </div>
+        <div style="width:1px;height:40px;background:var(--line)"></div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">+8</span>
+          <span class="hero__meta-label">Años en El Coto</span>
+        </div>
+        <div style="width:1px;height:40px;background:var(--line)"></div>
+        <div class="hero__meta-item">
+          <span class="hero__meta-value">24</span>
+          <span class="hero__meta-label">Reseñas verificadas</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__image">
+      <img
+        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
+        alt="Profesional podóloga trabajando con un paciente en consulta"
+        loading="eager"
+        width="900" height="1100"
+      >
+      <div class="hero__image-overlay"></div>
+      <div class="hero__image-tag">
+        <p>Amalia G. Uría</p>
+        <span>Podóloga · Gijón</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip__track">
+      <!-- duplicated for seamless loop -->
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Colegiada 33077</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Centro autorizado Principado de Asturias</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4,7 estrellas en Google</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Abierta desde 2017</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> El Coto, Gijón</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Colegiada 33077</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Centro autorizado Principado de Asturias</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> 4,7 estrellas en Google</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Abierta desde 2017</span>
+      <span class="strip__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> El Coto, Gijón</span>
+    </div>
+  </div>
+
+  <!-- SOBRE MÍ -->
+  <section class="about section-pad" id="sobre-mi" aria-label="Sobre mí">
+    <div class="container">
+      <div class="about__grid">
+        <div class="about__image-wrap reveal">
+          <div class="about__image about__photo-placeholder" aria-label="Espacio reservado para la fotografía de Amalia G. Uría">
+            <div class="about__placeholder-inner">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <p class="about__placeholder-name">Amalia G. Uría</p>
+              <span class="about__placeholder-role">Podóloga · Colegiada Nº 33077</span>
+              <span class="about__placeholder-note">Tu fotografía aquí</span>
+            </div>
+          </div>
+          <div class="about__image-deco"></div>
+          <div class="about__credential">
+            <div class="about__credential-num">Nº 33077</div>
+            <div class="about__credential-label">Colegiada</div>
+          </div>
+        </div>
+        <div class="about__text">
+          <p class="kicker reveal">Sobre mí</p>
+          <h2 class="about__name reveal reveal-delay-1">
+            Amalia G. Uría,<br><em>tu podóloga en Gijón</em>
+          </h2>
+          <p class="about__desc reveal reveal-delay-2">
+            Desde 2017 trabajo en El Coto atendiendo a mis pacientes con una premisa clara:
+            cada pie es diferente y merece un diagnóstico individualizado. Soy colegiada
+            número 33077 y este centro está autorizado por el Principado de Asturias,
+            lo que garantiza rigor clínico en cada tratamiento.
+          </p>
+          <div class="about__quote reveal reveal-delay-3">
+            <p>«Mi objetivo no es solo resolver el problema que me traes hoy,
+               sino entender la causa, prevenir recaídas y acompañarte hacia una salud
+               del pie duradera.»</p>
+          </div>
+          <p class="about__desc reveal reveal-delay-4">
+            Me especializo tanto en podología general como en biomecánica, ortopodología
+            y el cuidado del pie en pacientes con patologías de riesgo como la diabetes.
+            El trato es cercano, la clínica está siempre limpia y el diagnóstico siempre
+            se explica con claridad.
+          </p>
+          <div class="about__tags reveal">
+            <span class="tag">Biomecánica</span>
+            <span class="tag">Ortopodología</span>
+            <span class="tag">Pie diabético</span>
+            <span class="tag">Desde 2017</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="services section-pad" id="servicios" aria-label="Servicios">
+    <div class="container">
+      <div class="services__header">
+        <p class="kicker reveal">Servicios</p>
+        <h2 class="reveal reveal-delay-1">Todo lo que tu pie necesita</h2>
+        <p class="reveal reveal-delay-2">Tratamientos especializados con diagnóstico previo y seguimiento personalizado para cada paciente.</p>
+      </div>
+      <div class="services__grid reveal reveal-delay-1">
+
+        <!-- 1 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+          <h3 class="service-card__name">Quiropodía</h3>
+          <p class="service-card__desc">Tratamiento integral de durezas, callos, helomas y biomecánica. Higiene y cuidado general del pie con técnica profesional.</p>
+        </article>
+
+        <!-- 2 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 12h18M3 6h18M3 18h18"/>
+            <circle cx="9" cy="9" r="2"/>
+          </svg>
+          <h3 class="service-card__name">Estudio de la pisada</h3>
+          <p class="service-card__desc">Análisis biomecánico completo con plataforma de presiones para detectar alteraciones en la marcha y la postura.</p>
+        </article>
+
+        <!-- 3 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <path d="M7 11V7a5 5 0 0110 0v4"/>
+          </svg>
+          <h3 class="service-card__name">Ortesis plantares y digitales</h3>
+          <p class="service-card__desc">Dispositivos a medida para corregir la biomecánica del pie y aliviar dolores articulares, metatarsales y de talón.</p>
+        </article>
+
+        <!-- 4 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 22V12M12 12C12 7 7 3 3 5M12 12C12 7 17 3 21 5"/>
+            <path d="M5 19c1-4 4-7 7-7s6 3 7 7"/>
+          </svg>
+          <h3 class="service-card__name">Plantillas a medida</h3>
+          <p class="service-card__desc">Plantillas personalizadas elaboradas tras estudio podológico completo, adaptadas a tu calzado y actividad diaria.</p>
+        </article>
+
+        <!-- 5 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+          <h3 class="service-card__name">Alteraciones ungueales</h3>
+          <p class="service-card__desc">Diagnóstico y tratamiento de patologías de la uña: onicomicosis, onicocriptosis, distrofias y deformidades ungueales.</p>
+        </article>
+
+        <!-- 6 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+          <h3 class="service-card__name">Uñas encarnadas</h3>
+          <p class="service-card__desc">Resolución del borde ungueal encarnado con técnica conservadora o correctora. Tratamiento sin cirugía en la mayoría de casos.</p>
+        </article>
+
+        <!-- 7 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+          </svg>
+          <h3 class="service-card__name">Callosidades</h3>
+          <p class="service-card__desc">Eliminación de hiperqueratosis y durezas crónicas con tratamiento preventivo para evitar su reaparición.</p>
+        </article>
+
+        <!-- 8 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+          </svg>
+          <h3 class="service-card__name">Verrugas plantares</h3>
+          <p class="service-card__desc">Tratamiento eficaz de papilomas plantares (verrucas) mediante crioterapia, agentes queratolíticos y técnica pododermatológica.</p>
+        </article>
+
+        <!-- 9 -->
+        <article class="service-card">
+          <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <h3 class="service-card__name">Pie diabético infantil</h3>
+          <p class="service-card__desc">Protocolo preventivo y terapéutico específico para el pie en pacientes diabéticos y pediátricos de alto riesgo.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="why section-pad" id="por-que" aria-label="Por qué elegirnos">
+    <div class="container">
+      <div class="why__header">
+        <p class="kicker reveal">Por qué elegirnos</p>
+        <h2 class="reveal reveal-delay-1">Confianza que se gana con cada paciente</h2>
+      </div>
+      <div class="why__grid">
+
+        <article class="why-card reveal">
+          <div class="why-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div class="why-card__value">33077</div>
+          <h3 class="why-card__title">Colegiada y centro autorizado</h3>
+          <p class="why-card__desc">Colegiada número 33077 por el Colegio Oficial de Podólogos de Asturias y centro autorizado por el Principado de Asturias. El máximo aval clínico para tu tranquilidad.</p>
+        </article>
+
+        <article class="why-card reveal reveal-delay-1">
+          <div class="why-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div class="why-card__value">4,7<sup>★</sup></div>
+          <h3 class="why-card__title">4,7 estrellas en Google</h3>
+          <p class="why-card__desc">24 reseñas de pacientes reales de El Coto y Gijón que destacan la profesionalidad, el trato cercano y la eficacia de los tratamientos.</p>
+        </article>
+
+        <article class="why-card reveal reveal-delay-2">
+          <div class="why-card__icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div class="why-card__value">+15</div>
+          <h3 class="why-card__title">Años de experiencia clínica</h3>
+          <p class="why-card__desc">Más de quince años de formación y práctica clínica en podología general, biomecánica y patologías complejas del pie. Experiencia que se traduce en diagnósticos certeros.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact section-pad" id="contacto" aria-label="Contacto y localización">
+    <div class="container">
+      <div class="contact__grid">
+        <div class="contact__info">
+          <div>
+            <p class="kicker reveal">Contacto</p>
+            <h2 class="contact__title reveal reveal-delay-1">
+              Pide tu cita.<br><em>Te estamos esperando.</em>
+            </h2>
+          </div>
+          <p class="contact__desc reveal reveal-delay-2">
+            La consulta está en el bajo del número 33-35 de la calle Avelino González
+            Mallada, en pleno barrio El Coto. Aparcamiento fácil en la zona.
+            Atendemos con o sin cita previa.
+          </p>
+
+          <div class="contact__list">
+            <div class="contact__item reveal">
+              <div class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.72v2.2z"/>
+                </svg>
+              </div>
+              <div class="contact__item-text">
+                <strong>Teléfono</strong>
+                <a href="tel:+34984054272" class="contact__phone-link">984 05 42 72</a>
+              </div>
+            </div>
+
+            <div class="contact__item reveal reveal-delay-1">
+              <div class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="contact__item-text">
+                <strong>Dirección</strong>
+                <span>C/ Avelino González Mallada 33-35 Bajo<br>El Coto, 33204 Gijón, Asturias</span>
+              </div>
+            </div>
+
+            <div class="contact__item reveal reveal-delay-2">
+              <div class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div class="contact__item-text">
+                <strong>Horario</strong>
+                <span>Lunes a viernes: 9:00 – 13:30 y 16:00 – 20:00<br>Sábados: consultar disponibilidad</span>
+              </div>
+            </div>
+
+            <div class="contact__item reveal reveal-delay-3">
+              <div class="contact__item-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+              </div>
+              <div class="contact__item-text">
+                <strong>Colegiación y autorización</strong>
+                <span>Colegiada Nº 33077 · Centro autorizado por el Principado de Asturias</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact__cta-row reveal">
+            <a href="tel:+34984054272" class="btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.72v2.2z"/></svg>
+              Llamar ahora
+            </a>
+            <a href="https://wa.me/34984054272?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica." class="btn-ghost" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact__map reveal reveal-delay-1">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2897.123456789!2d-5.677300!3d43.529500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd368b1b9f2c7a1d%3A0x1234567890abcdef!2sC%2F%20Avelino%20Gonz%C3%A1lez%20Mallada%2033%2C%20Gij%C3%B3n!5e0!3m2!1ses!2ses!4v1234567890"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Localización de Clínica Podológica Amalia G. Uría en Gijón"
+          ></iframe>
+          <div class="contact__schedule">
+            <p><strong>Cómo llegar:</strong> Estamos en la planta baja del nº 33-35 de la calle Avelino González Mallada, barrio El Coto (33204 Gijón). El portal tiene rampa de acceso. Parking en la misma calle y en las calles adyacentes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__brand-name">Amalia G. Uría</div>
+          <div class="footer__brand-sub">Clínica Podológica · Gijón</div>
+          <p class="footer__brand-desc">
+            Diagnóstico preciso, tratamientos individualizados y atención
+            cercana en El Coto, Gijón. Colegiada nº 33077 y centro autorizado
+            por el Principado de Asturias.
+          </p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Servicios</p>
+          <ul>
+            <li><a href="#servicios">Quiropodía</a></li>
+            <li><a href="#servicios">Estudio de la pisada</a></li>
+            <li><a href="#servicios">Ortesis plantares</a></li>
+            <li><a href="#servicios">Plantillas a medida</a></li>
+            <li><a href="#servicios">Pie diabético</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__col-title">Clínica</p>
+          <p class="footer__col-info">
+            C/ Avelino González Mallada 33-35 Bajo<br>
+            El Coto, 33204 Gijón, Asturias<br><br>
+            <a href="tel:+34984054272" style="color:rgba(255,255,255,.55)">984 05 42 72</a><br><br>
+            Colegiada Nº 33077<br>
+            Centro autorizado<br>
+            Principado de Asturias
+          </p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="footer__legal">
+          © 2024 Amalia G. Uría · Clínica Podológica. Todos los derechos reservados.
+          · Colegiada Nº 33077
+        </p>
+        <p class="footer__legal">
+          Web de demostración · avlab.agency
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <a
+    href="https://wa.me/34984054272?text=Hola%2C%20me%20gustar%C3%ADa%20pedir%20cita%20en%20la%20cl%C3%ADnica%20podol%C3%B3gica."
+    class="whatsapp-btn"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contactar por WhatsApp con Clínica Podológica Amalia G. Uría"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function safe(fn, name) {
+        try { fn(); } catch (e) { console.warn("[" + name + "]", e); }
+      }
+
+      /* ── NAV SCROLL BLUR ── */
+      function initNav() {
+        var nav = document.getElementById("nav");
+        if (!nav) return;
+        function onScroll() {
+          if (window.scrollY > 30) nav.classList.add("scrolled");
+          else nav.classList.remove("scrolled");
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+
+      /* ── HAMBURGER ── */
+      function initHamburger() {
+        var btn = document.getElementById("hamburger");
+        var links = document.getElementById("navLinks");
+        if (!btn || !links) return;
+        btn.addEventListener("click", function () {
+          var open = links.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.querySelectorAll("span")[0].style.transform = open ? "rotate(45deg) translate(5px, 5px)" : "";
+          btn.querySelectorAll("span")[1].style.opacity = open ? "0" : "";
+          btn.querySelectorAll("span")[2].style.transform = open ? "rotate(-45deg) translate(5px, -5px)" : "";
+        });
+        links.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            links.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            btn.querySelectorAll("span")[0].style.transform = "";
+            btn.querySelectorAll("span")[1].style.opacity = "";
+            btn.querySelectorAll("span")[2].style.transform = "";
+          });
+        });
+      }
+
+      /* ── SCROLL REVEAL ── */
+      function initReveals() {
+        var els = document.querySelectorAll(".reveal");
+        if (!els.length) return;
+
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
+
+        els.forEach(function (el) { io.observe(el); });
+
+        /* safety: force-reveal anything still hidden after 6s */
+        setTimeout(function () {
+          document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }, 6000);
+      }
+
+      /* ── SMOOTH ANCHOR SCROLL ── */
+      function initSmoothScroll() {
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest('a[href^="#"]');
+          if (!a) return;
+          var id = a.getAttribute("href");
+          if (!id || id === "#") return;
+          var target = document.querySelector(id);
+          if (!target) return;
+          e.preventDefault();
+          window.scrollTo({
+            top: target.getBoundingClientRect().top + window.scrollY - 80,
+            behavior: "smooth"
+          });
+        });
+      }
+
+      /* ── HERO IMAGE FALLBACK ── */
+      function initImageFallbacks() {
+        document.querySelectorAll("img[src]").forEach(function (img) {
+          img.addEventListener("error", function () {
+            img.style.background = "var(--grey-1)";
+            img.style.minHeight = "200px";
+            img.removeAttribute("src");
+          });
+        });
+      }
+
+      /* ── BOOT ── */
+      function boot() {
+        safe(initNav, "initNav");
+        safe(initHamburger, "initHamburger");
+        safe(initReveals, "initReveals");
+        safe(initSmoothScroll, "initSmoothScroll");
+        safe(initImageFallbacks, "initImageFallbacks");
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+
+    })();
+  </script>
+
+</body>
+</html>
